@@ -1,0 +1,8 @@
+architecture,family,MAE,RMSE,coverage_pct,target_comparisons,comparison_reduction_pct,offline_build_s,online_30users_s,online_per_user_ms,est_sim_memory_MB,role
+"Global Item-Based CF (beta=40, k=20)",Item-Based CF,0.7152,0.9147,100.0,,,2.2023,0.0404,1.35,104.79,Primary Production Choice (MovieLens 1M)
+"Global Item-Based CF (raw beta=0, k=20)",Item-Based CF,0.7129,0.9117,100.0,,,2.2023,0.0337,1.12,104.79,Lowest Test MAE (Undiscounted Reference)
+"Global User-Based CF (beta=20, k=20)",User-Based CF,0.7282,0.9353,100.0,181170.0,0.0,6.24,0.8053,26.84,278.33,Exact User-Based Baseline
+"Boundary-Relaxed Cluster CF (K=10, J=2, R=10)",Relaxed Cluster CF,0.73,0.9317,99.92,63037.0,65.21,2.2448,0.7784,25.95,90.95,Best Accuracy-Preserving Clustered User CF
+"Boundary-Relaxed Cluster CF (K=20, J=2, R=10)",Relaxed Cluster CF,0.7378,0.9417,99.92,32847.0,81.87,1.5532,0.2706,9.02,48.16,Best Speed-Accuracy Balance for User CF
+"Strict Cluster CF (K=5, Best Silhouette)",Strict Cluster CF,0.7379,0.9487,99.67,38174.0,78.93,1.4723,0.401,13.37,60.34,Best Strict Clustering (Low Fragmentation)
+Strict Cluster CF (K=10),Strict Cluster CF,0.7498,0.9616,99.43,19367.0,89.31,0.9197,0.1749,5.83,30.32,High-Speed Strict Option (Higher MAE Loss)

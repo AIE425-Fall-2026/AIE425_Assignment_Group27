@@ -1,0 +1,4 @@
+method,full_MAE,full_RMSE,coverage_pct,n_pred,common_MAE,common_RMSE,n_common,runtime_sec,est_dense_sim_MB
+"Best_User_CF (beta=20, k=20)",0.7282,0.9353,100.0,1222,0.7282,0.9353,1222,5.0363,278.33
+"Item_CF_Raw (beta=0, k=20)",0.7129,0.9117,100.0,1222,0.7129,0.9117,1222,2.236,104.79
+"Best_Item_CF (beta=40, k=20)",0.7152,0.9147,100.0,1222,0.7152,0.9147,1222,2.2427,104.79

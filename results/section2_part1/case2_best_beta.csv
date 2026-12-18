@@ -1,0 +1,4 @@
+method,best_beta
+raw_cosine,5
+mean_centered_cosine,20
+pearson,20

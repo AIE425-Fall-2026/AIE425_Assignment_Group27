@@ -1,0 +1,4 @@
+method,undefined_pairs,negative_pairs,mean_abs_reduction_on_negative,handling
+raw_cosine,15352,0,,undefined and negative similarities are excluded from neighbor selection and prediction
+mean_centered_cosine,15454,46259,0.1894265364689804,undefined and negative similarities are excluded from neighbor selection and prediction
+pearson,29655,43871,0.20534901954265508,undefined and negative similarities are excluded from neighbor selection and prediction

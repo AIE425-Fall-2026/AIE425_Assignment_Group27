@@ -1,0 +1,6 @@
+user_id,activity_group,NP_at_10,cluster_size,eligible_pairs,common_pairs,strict_coverage_pct,MAE_global,MAE_strict,MAE_increase
+1081,low,0.0,716,10,9,90.0,0.4308,0.6604,0.2296
+1785,low,0.0,343,13,13,100.0,1.0448,0.9603,-0.0845
+2914,low,0.0,561,13,12,92.31,0.3282,0.4268,0.0986
+3064,low,0.0,561,10,10,100.0,1.0287,1.1323,0.1037
+3452,low,0.0,561,18,17,94.44,0.443,0.5849,0.142

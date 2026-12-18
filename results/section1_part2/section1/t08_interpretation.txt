@@ -1,0 +1,18 @@
+Jaccard P25 threshold = 0.0251
+Pairs with co>=3 and MAD<=0.5 (high agreement): 13968
+  of which Jaccard < P25 (low relative overlap): 3490 (25.0%)
+  Mean Jaccard of these high-agreement pairs: 0.0436 vs all pairs 0.0547
+Top 10 examples (smallest MAD, then largest co):
+ target_user  candidate_user  co_rated_count  n_target  n_candidate  mean_abs_diff  raw_cosine  jaccard  overlap_coeff
+         473            3724               8        37          434            0.0         1.0   0.0173         0.2162
+        2776             661               8       277           55            0.0         1.0   0.0247         0.1455
+        3935            5517               7       136          243            0.0         1.0   0.0188         0.0515
+        2776            1959               7       277           52            0.0         1.0   0.0217         0.1346
+        1983            3324               7       434           16            0.0         1.0   0.0158         0.4375
+        1983            4874               7       434           29            0.0         1.0   0.0154         0.2414
+        2477             476               6        45          355            0.0         1.0   0.0152         0.1333
+        5637            5222               6        36          259            0.0         1.0   0.0208         0.1667
+        2374            5517               6       119          243            0.0         1.0   0.0169         0.0504
+        2776            5168               6       277           17            0.0         1.0   0.0208         0.3529
+
+Interpretation: these pairs agree almost perfectly on the few items they both rated, but those items are a tiny fraction of what each user has rated (large union, small intersection). The agreement is therefore weak evidence about overall taste similarity: 'high agreement on common items' is not 'similar rating histories'.

@@ -1,0 +1,6 @@
+target_user,candidate_user,co_rated_count,raw_cosine,common_items,target_ratings,candidate_ratings
+861,3855,5,1.0,"items=[589, 1265, 2571, 2916, 2997]","target_ratings=[5.0, 5.0, 5.0, 4.0, 4.0]","candidate_ratings=[5.0, 5.0, 5.0, 4.0, 4.0]"
+2785,3781,4,0.9997107736743556,"items=[266, 356, 1183, 1408]","target_ratings=[4.0, 4.0, 3.0, 4.0]","candidate_ratings=[5.0, 5.0, 4.0, 5.0]"
+2892,486,3,0.9941348467724344,"items=[1198, 1210, 1265]","target_ratings=[5.0, 5.0, 5.0]","candidate_ratings=[4.0, 4.0, 5.0]"
+602,861,4,0.9955677708107759,"items=[589, 1270, 2011, 2916]","target_ratings=[5.0, 5.0, 5.0, 4.0]","candidate_ratings=[5.0, 5.0, 4.0, 4.0]"
+1887,4968,3,0.9929145645409454,"items=[260, 1101, 1196]","target_ratings=[4.0, 4.0, 3.0]","candidate_ratings=[5.0, 4.0, 4.0]"

@@ -1,0 +1,82 @@
+##### Target user 2914  (mean rating 4.475) #####
+
+Top-5 neighbors by raw_cosine:
+  1. user 25  sim=1.0000  common items=2  mean_v=3.643
+  2. user 70  sim=1.0000  common items=2  mean_v=3.674
+  3. user 103  sim=1.0000  common items=2  mean_v=4.033
+  4. user 130  sim=1.0000  common items=2  mean_v=4.406
+  5. user 154  sim=1.0000  common items=2  mean_v=3.200
+
+Top-5 neighbors by mean_centered_cosine:
+  1. user 25  sim=1.0000  common items=2  mean_v=3.643
+  2. user 130  sim=1.0000  common items=2  mean_v=4.406
+  3. user 154  sim=1.0000  common items=2  mean_v=3.200
+  4. user 254  sim=1.0000  common items=2  mean_v=3.824
+  5. user 260  sim=1.0000  common items=2  mean_v=3.316
+
+Top-5 neighbors by pearson:
+  1. user 46  sim=1.0000  common items=2  mean_v=4.176
+  2. user 70  sim=1.0000  common items=2  mean_v=3.674
+  3. user 98  sim=1.0000  common items=2  mean_v=3.800
+  4. user 103  sim=1.0000  common items=2  mean_v=4.033
+  5. user 113  sim=1.0000  common items=2  mean_v=3.528
+
+Common ratings with the #1 neighbor of raw_cosine (user 25):
+  item | r_u | r_v | r_u-mu_u | r_v-mu_v
+  1270 | 5.0 | 5.0 | +0.525 | +1.357
+  2716 | 5.0 | 5.0 | +0.525 | +1.357
+  similarities -> raw 1.0000, mean-centered 1.0000, pearson nan
+
+Common ratings with the #1 neighbor of mean_centered_cosine (user 25):
+  item | r_u | r_v | r_u-mu_u | r_v-mu_v
+  1270 | 5.0 | 5.0 | +0.525 | +1.357
+  2716 | 5.0 | 5.0 | +0.525 | +1.357
+  similarities -> raw 1.0000, mean-centered 1.0000, pearson nan
+
+Common ratings with the #1 neighbor of pearson (user 46):
+  item | r_u | r_v | r_u-mu_u | r_v-mu_v
+  1261 | 5.0 | 5.0 | +0.525 | +0.824
+  3361 | 3.0 | 1.0 | -1.475 | -3.176
+  similarities -> raw 0.9417, mean-centered 0.9961, pearson 1.0000
+
+##### Target user 2404  (mean rating 3.917) #####
+
+Top-5 neighbors by raw_cosine:
+  1. user 106  sim=1.0000  common items=2  mean_v=4.118
+  2. user 172  sim=1.0000  common items=2  mean_v=3.474
+  3. user 184  sim=1.0000  common items=4  mean_v=4.078
+  4. user 213  sim=1.0000  common items=2  mean_v=4.222
+  5. user 277  sim=1.0000  common items=4  mean_v=3.750
+
+Top-5 neighbors by mean_centered_cosine:
+  1. user 106  sim=1.0000  common items=2  mean_v=4.118
+  2. user 278  sim=1.0000  common items=2  mean_v=3.993
+  3. user 320  sim=1.0000  common items=2  mean_v=4.214
+  4. user 395  sim=1.0000  common items=2  mean_v=3.789
+  5. user 488  sim=1.0000  common items=2  mean_v=3.611
+
+Top-5 neighbors by pearson:
+  1. user 21  sim=1.0000  common items=2  mean_v=3.105
+  2. user 38  sim=1.0000  common items=2  mean_v=3.575
+  3. user 168  sim=1.0000  common items=5  mean_v=3.857
+  4. user 184  sim=1.0000  common items=4  mean_v=4.078
+  5. user 277  sim=1.0000  common items=4  mean_v=3.750
+
+Common ratings with the #1 neighbor of raw_cosine (user 106):
+  item | r_u | r_v | r_u-mu_u | r_v-mu_v
+  1210 | 5.0 | 5.0 | +1.083 | +0.882
+  2028 | 5.0 | 5.0 | +1.083 | +0.882
+  similarities -> raw 1.0000, mean-centered 1.0000, pearson nan
+
+Common ratings with the #1 neighbor of mean_centered_cosine (user 106):
+  item | r_u | r_v | r_u-mu_u | r_v-mu_v
+  1210 | 5.0 | 5.0 | +1.083 | +0.882
+  2028 | 5.0 | 5.0 | +1.083 | +0.882
+  similarities -> raw 1.0000, mean-centered 1.0000, pearson nan
+
+Common ratings with the #1 neighbor of pearson (user 21):
+  item | r_u | r_v | r_u-mu_u | r_v-mu_v
+  1210 | 5.0 | 5.0 | +1.083 | +1.895
+  2701 | 1.0 | 3.0 | -2.917 | -0.105
+  similarities -> raw 0.9417, mean-centered 0.3996, pearson 1.0000
+

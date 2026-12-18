@@ -1,0 +1,80 @@
+Data file: ratings.dat
+Cleaning: 1000209 rows -> 1000209 rows (nulls, out-of-range, duplicates removed; duplicate rule = keep last rating)
+Using existing splits from results/splits/
+Targets: 30 users | test pairs requested: 1222 | validation pairs: 951
+
+Equations used (stated as required by Section 7):
+  mu_u = mean of ALL training ratings of user u (complete training history).
+  raw cosine      : sum_c r_ui*r_vi / ( sqrt(sum_c r_ui^2) * sqrt(sum_c r_vi^2) ),  c = co-rated items
+  mean-centered   : sum_c (r_ui-mu_u)(r_vi-mu_v) / ( sqrt(sum_c (r_ui-mu_u)^2) * sqrt(sum_c (r_vi-mu_v)^2) )
+  Pearson         : standard Pearson over co-rated items (means taken over the co-rated items only)
+  Similarity is undefined (NaN, never 0) if common items < 2 or variance is 0.
+  Prediction (raw cosine)           : p = sum s*r_vi / sum s
+  Prediction (mean-centered/Pearson): p = mu_u + sum s*(r_vi-mu_v) / sum s
+  Neighborhood for (u,i): the k most similar users with s>0 who rated item i (k = maximum, not guaranteed).
+  Discount: DS = s * min(n_common, beta) / beta
+
+Similarity computation time (3 measures, 30 targets x 6040 users): 0.35s
+
+=== Case study 1: Similarity Ranking Reversal ===
+Users whose top-10 neighbor sets change substantially (Jaccard <= 0.5 between some pair of methods): 30 of 30
+Five cases with the largest change in neighbors:
+ user_id group  overlap_raw_vs_mc  overlap_raw_vs_pearson  overlap_mc_vs_pearson  min_overlap
+    2914   low               0.33                    0.25                    0.0          0.0
+    2404   low               0.33                    0.11                    0.0          0.0
+    3452   low               0.25                    0.18                    0.0          0.0
+    1785   low               0.18                    0.25                    0.0          0.0
+    3306   low               0.54                    0.11                    0.0          0.0
+
+Case 1 results (k=10, no discounting, test set). 'common_pairs' = pairs predicted by ALL three methods:
+              method   MAE  RMSE  coverage_pct  n_pred  MAE_common_pairs  RMSE_common_pairs  n_common_pairs  prediction_time_s  similarity_time_s
+          raw_cosine 0.827 1.041         100.0    1222             0.827              1.041            1222              0.213              0.347
+mean_centered_cosine 0.819 1.035         100.0    1222             0.819              1.035            1222              0.213              0.347
+             pearson 0.817 1.032         100.0    1222             0.817              1.032            1222              0.213              0.347
+
+=== Case study 2: The Discount Factor ===
+Overlap distribution (common items per target-candidate pair): median 10, 90th pct 42, max 652
+Share of candidate pairs with overlap >= beta: beta=5: 75.29%, beta=10: 51.52%, beta=20: 28.27%, beta=40: 11.05%
+              method  beta  neighbors_replaced_pct  test_MAE  test_RMSE  test_coverage_pct  val_MAE  val_RMSE  val_coverage_pct  prediction_time_s
+          raw_cosine     0                   0.000     0.827      1.041              100.0    0.807     1.014             100.0              0.234
+mean_centered_cosine     0                   0.000     0.819      1.035              100.0    0.771     0.978             100.0              0.234
+             pearson     0                   0.000     0.817      1.032              100.0    0.781     0.985             100.0              0.234
+          raw_cosine     5                  91.000     0.811      1.023              100.0    0.788     1.002             100.0              0.208
+mean_centered_cosine     5                  95.667     0.799      1.005              100.0    0.765     0.966             100.0              0.208
+             pearson     5                  90.333     0.795      1.006              100.0    0.768     0.971             100.0              0.208
+          raw_cosine    10                 100.000     0.812      1.023              100.0    0.794     1.010             100.0              0.251
+mean_centered_cosine    10                 100.000     0.784      0.993              100.0    0.742     0.948             100.0              0.251
+             pearson    10                  99.333     0.783      0.995              100.0    0.754     0.964             100.0              0.251
+          raw_cosine    20                 100.000     0.804      1.022              100.0    0.790     1.011             100.0              0.238
+mean_centered_cosine    20                 100.000     0.768      0.976              100.0    0.729     0.938             100.0              0.238
+             pearson    20                 100.000     0.775      0.989              100.0    0.740     0.952             100.0              0.238
+          raw_cosine    40                 100.000     0.805      1.018              100.0    0.801     1.018             100.0              0.300
+mean_centered_cosine    40                 100.000     0.747      0.960              100.0    0.733     0.944             100.0              0.300
+             pearson    40                 100.000     0.753      0.969              100.0    0.756     0.975             100.0              0.300
+
+Criterion for choosing beta: lowest VALIDATION MAE among betas whose validation coverage is within 5 percentage points of the undiscounted coverage.
+  raw_cosine: best beta = 5
+  mean_centered_cosine: best beta = 20
+  pearson: best beta = 20
+
+=== Case study 3: Neighborhood Size vs Prediction Quality ===
+              method  beta  k  test_MAE  test_RMSE  test_coverage_pct  val_MAE  val_coverage_pct  avg_neighbors_used
+          raw_cosine     5  5     0.835      1.061              100.0    0.815             100.0               4.998
+mean_centered_cosine    20  5     0.794      1.020              100.0    0.750             100.0               4.997
+             pearson    20  5     0.807      1.036              100.0    0.760             100.0               4.997
+          raw_cosine     5 10     0.811      1.023              100.0    0.788             100.0               9.993
+mean_centered_cosine    20 10     0.768      0.976              100.0    0.729             100.0               9.986
+             pearson    20 10     0.775      0.989              100.0    0.740             100.0               9.989
+          raw_cosine     5 20     0.804      1.006              100.0    0.777             100.0              19.961
+mean_centered_cosine    20 20     0.752      0.957              100.0    0.726             100.0              19.944
+             pearson    20 20     0.764      0.972              100.0    0.734             100.0              19.944
+          raw_cosine     5 40     0.792      0.991              100.0    0.774             100.0              39.797
+mean_centered_cosine    20 40     0.745      0.950              100.0    0.721             100.0              39.691
+             pearson    20 40     0.757      0.963              100.0    0.731             100.0              39.675
+
+Users whose MAE gets worse when k goes 5 -> 40 (mean_centered_cosine): 8 of 30
+
+=== Recommendation (chosen using VALIDATION data) ===
+Similarity measure: mean_centered_cosine, beta = 20, k = 20
+Test MAE 0.752, RMSE 0.957, coverage 100.00%
+Criterion for k: smallest k whose validation MAE is within 1% of the best and coverage within 2 points of the best.

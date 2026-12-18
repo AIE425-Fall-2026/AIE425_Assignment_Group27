@@ -1,0 +1,15 @@
+{
+  "raw_rows": 1000209,
+  "invalid_removed": 0,
+  "duplicates_removed": 0,
+  "clean_rows": 1000209,
+  "train_full": 800208,
+  "train_sub": 640166,
+  "validation": 160042,
+  "test": 200001,
+  "test_rows_moved_back_to_train": 41,
+  "users": 6040,
+  "items": 3706,
+  "eligible_target_users": 4332,
+  "seed": 425
+}

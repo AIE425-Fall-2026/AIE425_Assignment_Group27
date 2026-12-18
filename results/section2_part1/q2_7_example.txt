@@ -1,0 +1,4 @@
+Pearson, beta=20, target 2914:
+  neighbor A (user 5292): sim=1.0000, common=2 -> DS=0.1000
+  neighbor B (user 2999): sim=1.0000, common=3 -> DS=0.1500
+  B has LOWER original similarity but HIGHER discounted similarity (more common ratings).

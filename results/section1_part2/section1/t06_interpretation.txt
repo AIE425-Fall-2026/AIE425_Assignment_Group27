@@ -1,0 +1,7 @@
+Interpretation of Figure t06_cosine_vs_corated.png
+- Pearson correlation between log(co-rated count) and raw cosine = -0.229.
+- Spread (std) of cosine falls from 0.053 (2-5 common items) to 0.025 (>100 common items): the scatter is a funnel; with few common items cosine can take almost any value (0.38 to 1.0).
+- 30.6% of 2-5-overlap pairs reach cosine >= 0.99, but only 0.01% of pairs with >= 50 common items do.
+- All co = 1 pairs sit exactly at cosine = 1.0 (left edge of the plot): the highest similarities in the dataset are the least reliable.
+- Large-overlap pairs concentrate lower (about 0.94) with small spread, i.e. they are the statistically trustworthy estimates, but they never look as 'similar' as the lucky small-overlap pairs.
+Consequence: ranking neighbours by raw cosine alone favours users with tiny overlap. Significance weighting / discounting is needed.

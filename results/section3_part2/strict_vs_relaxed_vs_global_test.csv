@@ -1,0 +1,4 @@
+method,MAE,RMSE,n_pred,n_eligible,coverage_pct,MAE_common,RMSE_common,n_common,similarity_comparisons,cross_cluster_comparisons,similarity_time_s,prediction_time_s,total_time_s
+global,0.7282,0.9353,1222,1222,100.0,0.7254,0.9328,1215,181170,0,0.73,0.0543,0.7844
+strict,0.7498,0.9616,1215,1222,99.4272,0.7498,0.9616,1215,19367,0,0.2132,0.034,0.2472
+relaxed_J2_R10,0.73,0.9317,1221,1222,99.9182,0.7297,0.9314,1215,63037,43670,1.218,0.0401,1.2582

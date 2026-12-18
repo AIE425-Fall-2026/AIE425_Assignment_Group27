@@ -1,0 +1,10 @@
+Jaccard P90 threshold = 0.1092
+Pearson(cosine, Jaccard) = -0.122; Spearman = -0.298
+P(high Jaccard | high cosine) = 0.39%  (baseline P(high Jaccard) = 10.0%)
+P(high cosine | high Jaccard) = 0.63%  (baseline P(high cosine) = 16.0%)
+Contingency table (pair counts):
+           Jaccard<P90  Jaccard>=P90
+cos<0.99        129626         17392
+cos>=0.99        27883           110
+
+Interpretation: cosine (computed on rating values of the common items) and Jaccard (overlap of the rated-item sets) measure different things. High cosine does not imply high Jaccard (high-cosine pairs are even LESS likely than average to have high Jaccard); the examples in t07_examples.csv show cosine = 1 with Jaccard about 0.01, and high-Jaccard pairs with unremarkable cosine.

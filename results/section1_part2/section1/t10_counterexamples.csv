@@ -1,0 +1,6 @@
+id,counterexample,pair,co_rated,raw_cosine,jaccard,explanation
+CE1,A single common item gives a perfect similarity,target 2477 / candidate 3,1,1.0,0.011627906976744186,"10,424 eligible pairs have co = 1 and 10,424 of them have cosine exactly 1.0: with one positive rating each, cosine = r_u*r_v/(r_u*r_v) = 1."
+CE2,Low overlap beats high overlap on raw cosine (same target),target 602: neighbour 861 vs 563,4 vs 88,0.9956 vs 0.9042,,Ranking by raw cosine puts the 2-item neighbour above the 121-item neighbour; the larger overlap is the better-supported estimate.
+CE3,Cosine = 1 but Jaccard almost 0,target 473 / candidate 4819,2,1.0,0.004098360655737705,"Proportional ratings on the 2 common items, but histories of 37 and 453 items: Jaccard = 0.0041."
+CE4,More co-rated items LOWER the cosine,pair from Task 9 (Q1.6),34,0.9929 (first 3 items) -> 0.8182 (all items),,New common items on which the ratings disagree reduce the angle-based similarity.
+CE5,"Perfect agreement on common items, tiny overlap with the full histories",target 473 / candidate 3724,8,1.0,0.017278617710583154,"Mean absolute rating difference = 0.0 on 8 items, yet histories have 37 and 434 items."

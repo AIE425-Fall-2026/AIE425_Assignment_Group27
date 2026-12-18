@@ -1,0 +1,7 @@
+{
+ "K": 10,
+ "J": 2,
+ "R": 10,
+ "name": "relaxed_J2_R10",
+ "criterion": "lowest validation MAE on pairs predicted by every grid configuration; ties -> fewer comparisons"
+}

@@ -1,0 +1,14 @@
+Q2.1 constructed example: u=[5,4], v=[4,5] on two common items
+  raw cosine = 0.9756  (close to +1)
+  Pearson (centered by common mean 4.5): u->[+0.5,-0.5], v->[-0.5,+0.5] => -1.0
+  Reason: all ratings are positive, so raw cosine ignores the opposite direction of the deviations.
+
+Dataset evidence: pairs (target, neighbor) with raw cosine >= 0.9 and Pearson < -0.3: 14010
+  Example: target 2914 vs user 8: raw=0.957, pearson=-0.866, common=3
+    item 1673: r_u=3.0, r_v=5.0
+    item 2396: r_u=4.0, r_v=5.0
+    item 3481: r_u=5.0, r_v=4.0
+
+Q2.2: users for whom mean-centered cosine has HIGHER MAE than raw cosine: 13 of 30 (see case1_per_user_mae.csv)
+Q2.3: mean_centered_cosine vs pearson: pairs with identical prediction but different neighbor sets: 9 of 1222 jointly predicted pairs
+Q2.3: raw_cosine vs mean_centered_cosine: pairs with identical prediction but different neighbor sets: 0 of 1222 jointly predicted pairs

@@ -1,0 +1,2 @@
+method,beta,k,test_MAE,test_RMSE,test_coverage_pct,val_MAE,val_coverage_pct,avg_neighbors_used
+mean_centered_cosine,20,20,0.752073822854196,0.9565823463420743,100.0,0.7261266574566493,100.0,19.944353518821604
