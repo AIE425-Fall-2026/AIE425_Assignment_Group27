@@ -1,45 +1,172 @@
-# AIE425 — Intelligent Recommender Systems: Assignment 1
-**Group 27 | Fall 2026–2027 | Neighborhood & Clustering-Based Collaborative Filtering**
+# AIE425 Intelligent Recommender Systems — Assignment 1
+**Group 27 | Fall Semester 2026–2027**  
 
-## Group Roster & Track Ownership
+## Team Members
 
-| Role | Full Name | Student ID | Assigned Track & Scope |
+| Role | Full Name | Student ID | Track & Responsibilities |
 | :--- | :--- | :--- | :--- |
-| Team Leader | Omar Ahmed | 222200019 | **Track B:** Section 1 Part 2; Section 3 Part 2 |
-| Member 2 | Ahmed Elsayed | 222100036 | **Track C:** Section 2 Part 1; Section 3 Part 1 |
-| Member 3 | Mahmoud Abdallah | 223102112 | **Track A:** Section 1 Part 1; Section 3 Part 3 |
+| Team Leader | Omar Ahmed | 222200019 | Track B: Section 1 Part 2; Section 3 Part 2 |
+| Member 2 | Ahmed Elsayed | 222100036 | Track C: Section 2 Part 1; Section 3 Part 1 |
+| Member 3 | Mahmoud Abdallah | 223102112 | Track A: Section 1 Part 1; Section 3 Part 3 |
 
-**Track D (Shared by All Members):** Section 2 Part 2 (Item-Based CF), Section 3 Part 4 (Final Engineering Decision), cross-section integration, verification, and automated report generation.
+Track D (Section 2 Part 2, Section 3 Part 4, system integration, final verification, and report generation) is a shared group responsibility.
 
----
 
-## Repository Organization
+## Project Structure
 
 ```text
 AIE425-Assignment-Group27/
+├── report/
+│   ├── AIE425_Assignment1_Group27_Report.docx
+│   └── AIE425_Assignment1_Group27_Report.pdf
 ├── dataset/
 │   ├── ratings.dat
 │   ├── movies.dat
 │   ├── users.dat
 │   └── README
 ├── section1_statistical_analysis/
-│   ├── part1/                         # Track A: Rating distribution & user behavior
-│   └── part2/                         # Track B: Co-rating overlap & cosine reliability
+│   ├── part1/
+│   │   ├── common.py
+│   │   ├── 00_data_inspection.py
+│   │   ├── task_1_statistics.py
+│   │   ├── task_2_density_sparsity.py
+│   │   ├── task_3_rating_distribution.py
+│   │   ├── task_4_top_items.py
+│   │   ├── task_5_user_categories.py
+│   │   ├── task_6_category_summary.py
+│   │   ├── task_7_activity_correlation.py
+│   │   └── task_8_user_variability.py
+│   └── part2/
+│       ├── run_section1_part2.py
+│       ├── t01_corated_counts.py
+│       ├── t02_raw_cosine.py
+│       ├── t03_low_overlap_high_cosine.py
+│       ├── t04_high_overlap_pairs.py
+│       ├── t05_jaccard.py
+│       ├── t06_scatter_plot.py
+│       ├── t07_cosine_vs_jaccard.py
+│       ├── t08_agreement_low_overlap.py
+│       ├── t09_analytical_questions.py
+│       └── t10_counterexamples_and_conclusion.py
 ├── section2_neighborhood_cf/
-│   ├── user_based/                    # Track C: User-based CF & significance weighting
-│   ├── item_based/                    # Track D: Adjusted cosine item-based CF
-│   └── significance_weighting/        # Track D: Significance weighting module directory
+│   ├── user_based/
+│   │   ├── run.py
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── data.py
+│   │   ├── similarity.py
+│   │   ├── prediction.py
+│   │   └── experiments.py
+│   ├── item_based/
+│   │   └── section2_part2.py
+│   └── significance_weighting/
 ├── section3_clustering_cf/
-│   ├── kmeans/                        # Track C: From-scratch K-means++ & cluster CF
-│   ├── neighbor_preservation/         # Track B: NP@10 & boundary relaxation
-│   ├── complexity/                    # Track A: Theoretical vs. measured complexity
-│   └── section3_part4_final_decision.py  # Track D: Unified architecture comparison
-├── utils/                             # Shared data loading & similarity helpers
-├── results/                           # Saved splits, CSV tables, plots & logs
-├── report/
-│   ├── AIE425_Assignment1_Group27_Report.docx
-│   └── AIE425_Assignment1_Group27_Report.pdf
-├── generate_report_extras.py          # Track D: Supplementary CSV extractor for report
-├── build_report.py                    # Track D: Spec-compliant DOCX + PDF builder
-├── requirements.txt
-└── README.md
+│   ├── kmeans/
+│   │   └── section3_part1.py
+│   ├── neighbor_preservation/
+│   │   └── section3_part2.py
+│   ├── complexity/
+│   │   └── section3_part3.py
+│   └── section3_part4_final_decision.py
+├── utils/
+│   ├── __init__.py
+│   ├── data_loader.py
+│   └── similarity.py
+├── results/
+│   ├── splits/
+│   ├── section1_part1/
+│   ├── section1_part2/
+│   ├── section2_part1/
+│   ├── section2_part2/
+│   ├── section3_part1/
+│   ├── section3_part2/
+│   ├── section3_part3/
+│   ├── section3_part4/
+│   └── report_extras/
+├── generate_report_extras.py
+├── build_report.py
+├── README.md
+└── requirements.txt
+```
+
+## Environment
+
+- Python 3.10 or later (64-bit recommended).
+- Visual Studio Code (executed via integrated terminal; no notebooks).
+- Install dependencies from the project root:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Dataset
+
+- **Dataset:** MovieLens 1M (GroupLens Research)
+- **Official source:** https://grouplens.org/datasets/movielens/1m/
+- **Direct download:** https://files.grouplens.org/datasets/movielens/ml-1m.zip
+
+The raw dataset files (`ratings.dat`, `movies.dat`, `users.dat`) are stored directly inside `dataset/`. `ratings.dat` uses the `::`-delimited format (`UserID::MovieID::Rating::Timestamp`) with explicit integer ratings on a 1–5 scale.
+
+| Statistic | Count |
+| :--- | :--- |
+| Unique users | 6,040 |
+| Unique rated movies | 3,706 |
+| Observed ratings | 1,000,209 |
+| Matrix density / sparsity | 4.47% / 95.53% |
+
+If you need to download the dataset again:
+1. Download `ml-1m.zip` from the link above.
+2. Extract the archive.
+3. Copy `ratings.dat`, `movies.dat`, and `users.dat` into `dataset/`.
+4. Keep the original filenames and folder layout unchanged.
+
+## Running the Scripts in Visual Studio Code
+
+Open `AIE425-Assignment-Group27` in Visual Studio Code, then open **Terminal → New Terminal** and confirm your working directory is the project root containing `README.md` and `requirements.txt`. Run the scripts in order, as later stages read outputs generated by earlier stages:
+
+```bash
+# Section 1 — Statistical Analysis
+python section1_statistical_analysis/part1/00_data_inspection.py
+python section1_statistical_analysis/part1/task_1_statistics.py
+python section1_statistical_analysis/part1/task_2_density_sparsity.py
+python section1_statistical_analysis/part1/task_3_rating_distribution.py
+python section1_statistical_analysis/part1/task_4_top_items.py
+python section1_statistical_analysis/part1/task_5_user_categories.py
+python section1_statistical_analysis/part1/task_6_category_summary.py
+python section1_statistical_analysis/part1/task_7_activity_correlation.py
+python section1_statistical_analysis/part1/task_8_user_variability.py
+python section1_statistical_analysis/part2/run_section1_part2.py
+
+# Section 2 — Neighborhood-Based CF
+python section2_neighborhood_cf/user_based/run.py
+python section2_neighborhood_cf/item_based/section2_part2.py
+
+# Section 3 — Clustering-Based CF & Final Decision
+python section3_clustering_cf/kmeans/section3_part1.py
+python section3_clustering_cf/neighbor_preservation/section3_part2.py
+python section3_clustering_cf/complexity/section3_part3.py
+python section3_clustering_cf/section3_part4_final_decision.py
+
+# Report Generation (DOCX + PDF)
+python generate_report_extras.py
+python build_report.py
+```
+
+Wait for each command to finish before running the next. All generated CSV tables, figures, and logs used in the report are already saved in `results/`.
+
+## Experimental Protocol and Interpretation
+
+- **Deterministic splitting (`seed = 425`):** 20% of observed ratings form the fixed test set (200,001 rows) while keeping every test user and test item represented in `train_full.csv` (800,208 rows). A further 20% of training forms `val.csv` (159,997 rows) vs. `train_core.csv` (640,211 rows) for selecting hyperparameters (β, k, J, R) before refitting on `train_full.csv`.
+- **Target users:** 30 stratified target users (10 low-, 10 medium-, and 10 high-activity users with ≥ 20 training and ≥ 10 test ratings), yielding 1,222 eligible test pairs and 951 validation pairs.
+- **Mathematical handling:** Missing ratings are never treated as zero. Undefined similarities (insufficient overlap or zero variance/norm) are recorded as `NaN` and excluded alongside non-positive similarities (`s <= 0`). Predictions are clipped to valid rating bounds (`[0.5, 5.0]` in Section 2 Part 1; `[1.0, 5.0]` in Section 2 Part 2 and Section 3). MAE and RMSE are computed strictly on predicted pairs, with coverage and common-pair metrics reported separately.
+- **Similarity norm convention:** Section 2 Part 1 evaluates co-rated-item L2 norms (Test MAE = 0.7521 at β = 20, k = 20), whereas Section 2 Part 2 and Section 3 Parts 1–4 use full-profile L2 norms (Test MAE = 0.7282, RMSE = 0.9353 on the same split) for uniform cross-architecture comparison.
+
+## Reproducibility Across Machines
+
+- **Hardware-dependent timings:** Wall-clock runtimes depend on local CPU, RAM, and BLAS libraries (verified reference run: offline Global User matrix 6.24 s, Global Item matrix 2.20 s; online serving 26.84 ms/user Global User, 1.35 ms/user Global Item, 5.83 ms/user Strict K = 10, 25.95 ms/user Relaxed K = 10).
+- **Hardware-independent accuracy and decision:** With `seed = 425` and deterministic tie-breaking, all MAE/RMSE figures, coverage rates, NP@10 scores, comparison counts, and memory calculations (MiB) reproduce identically across machines. The final recommendation—Global Item-Based CF (Adjusted Cosine, β = 40, k = 20) for MovieLens 1M, or Boundary-Relaxed Cluster User-Based CF (K = 10, J = 2, R = 10) for user-centric regimes—does not depend on hardware timings.
+- **Result files:** Do not manually edit CSVs inside `results/`; re-run the commands above in order to regenerate all outputs cleanly.
+
+## Submission Contents
+
+The submission archive (`AIE425_Assignment_Group27.zip`) contains the final PDF and Word reports, full Python source code, MovieLens 1M dataset files, saved experimental tables and plots (`results/`), `requirements.txt`, and this `README.md`. The complete repository is also published on GitHub (`https://github.com/AIE425-Fall-2026/AIE425_Assignment_Group27`) and linked in the Canvas submission comments.
